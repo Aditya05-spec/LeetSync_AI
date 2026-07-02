@@ -2,6 +2,7 @@ const express = require('express')
 const cors = require('cors')
 const morgan = require('morgan')
 const database = require('./config/database')
+const {verifyGithub , createRepository , uploadFile} = require('./services/githubServices')
 require('dotenv').config()
 
 // Instance of express
@@ -37,6 +38,17 @@ app.get("/" , (req , res) => {
 })
 
 
-app.listen(PORT, () => {
+app.listen(PORT, async() => {
     console.log(` Server running on http://localhost:${PORT}`);
+    await verifyGithub()
+    await createRepository()
+    await uploadFile(
+        "README.md",
+        `# LeetSync AI
+
+        This repository is automatically managed by LeetSync AI.
+
+        🚀 Every accepted LeetCode solution is pushed here automatically.`,
+            "Initial Commit"
+    );
 });
