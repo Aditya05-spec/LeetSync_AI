@@ -1,6 +1,7 @@
 const Submission = require('../model/Submission')
 const {getProblemDetails} = require('../services/leetcodeServices')
 const {analyzeSubmission} = require('../services/ai.services')
+const {pushSubmissionToGithub} = require('../services/githubServices')
 
 exports.createSubmission = async(req , res) => {
     try{
@@ -48,6 +49,14 @@ exports.createSubmission = async(req , res) => {
         submission.readme = aiResponse.analysis.readme;
 
         submission.aiStatus = "completed";
+
+        await submission.save();
+
+        // Push files to GitHub
+        const githubUrl = await pushSubmissionToGithub(submission);
+
+        // Save GitHub URL
+        submission.githubUrl = githubUrl;
 
         await submission.save();
 
