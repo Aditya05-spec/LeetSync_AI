@@ -1,6 +1,6 @@
 console.log("🚀 Background Service Worker Started");
 
-const TOKEN = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNDBlNGY5YmFhM2Y1YTljOTFjNDJiYiIsImVtYWlsIjoic215bGVAZ21haWwuY29tIiwiYWNjb3VudFR5cGUiOiJTdHVkZW50IiwiaWF0IjoxNzgyNjM3ODMxLCJleHAiOjE3ODMyNDI2MzF9.akKrDpqHGbsxd97d7l8BBEYe7jUoPu7SNUz1xaFkN7c";
+const TOKEN = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNGFhMWQxZDg0NjEyN2M2NzgyNWU3MiIsImVtYWlsIjoiQWRpdHlhMTIzQGdtYWlsLmNvbSIsImFjY291bnRUeXBlIjoiU3R1ZGVudCIsImlhdCI6MTc4MzI3NzIxMywiZXhwIjoxNzgzODgyMDEzfQ.KeaVlE9LGY0J3I6TZ6p9UPZqpCA-gkzSCE2YzKPGF5k";
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
